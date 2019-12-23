@@ -421,6 +421,8 @@ Add latitude and longitude to the ‘default response’ when editing a location
 
 ### Python development environment
 
+#### Setting up LiClipse
+
 There is a section on django debugging at [kobo-docker github](https://github.com/kobotoolbox/kobo-docker)
 
 Download [LiClipse](https://www.liclipse.com/) and install. Start up LiClipse and create a new project by going to File>Import then General>Projects from Folder or Archive.
@@ -441,40 +443,42 @@ Find the core pydev plugin and cd to that folder
 Copy the pydev **pysrc** folder from LiClipse to convenient location
 `cp -r pysrc/ ~/Documents/cs4esd/pysrc`
 
-
+#### Pydev debugging for KPI
 To set up pydev debugging for KPI
 
 Edit `/KOBO_DOCKER_INSTALL_DIR/kobo-deployments/envfiles/kpi.txt`
-
-
-   `KPI_PATH_FROM_ECLIPSE_TO_PYTHON_PAIRS=KOBO_KPI_CLONE_DIR/kpi -> /srv/src/kpi`
+and add the line
+`KPI_PATH_FROM_ECLIPSE_TO_PYTHON_PAIRS=KOBO_KPI_CLONE_DIR/kpi -> /srv/src/kpi`
 
 Also it is worth setting the debug mode to `True`
-
-   `KPI_DJANGO_DEBUG=True` 
+`KPI_DJANGO_DEBUG=True` 
 
 Note that changes to kobo-deployments/kpi.txt are lost if kobo is reinstalled, including when running kobo-install/run.py and asked to overwrite the /etc/hosts IP mappings.
 
 Edit `/KOBO_DOCKER_INSTALL_DIR/kobo-docker/docker-compose.frontend.yml`
 
 In kpi section add following volumes mapping
+      - ../pydev:/srv/pydev_orig
+      - ../kpi/kpi:/srv/src/kpi/kpi
+      - ../kpi/kobo:/srv/src/kpi/kobo
+      - ../kpi/jsapp:/srv/src/kpi/jsapp
 
+#### Starting debug server
+In LiClipse goto Window>Perspectives>Open Perspective>Other and choose 'Debug'.
+Go to PyDev>Start Debug Server.
 
-`      - ../pysrc:/srv/pydev_orig`
-      `- /Users/benbutchart/geosmart/cs4esd/kt/kpi_kobo_clone/kpi/kpi:/srv/src/kpi/kpi`
-      `- /Users/benbutchart/geosmart/cs4esd/kt/kpi_kobo_clone/kpi/kobo:/srv/src/kpi/kobo`
-
-
-With this configuration you should see following in kpi log file when kpi container starts up 
-
+Now restart Kobo. With this configuration you should see following in kpi log file when kpi container starts up (by using `docker logs -f kobo-docker_kpi_1`) 
 
 `Enabling PyDev remote debugging.`
+
 `Setting up PyDev remote debugger path mappings.`
+
 `Adding `PYTHONPATH` modifications to profile.`
+
 `KoBoForm initialization completed.`
 
 
-To add a breakpoint in the code, add the line:
+To add a breakpoint in the code, add the line (replacing YYY.XXX.YY.XX with the ip address of your computer):
 
 `import pydevd; pydevd.settrace('YYY.XXX.YY.XX')`
 
@@ -506,7 +510,7 @@ To correct this you must exec into the kpi container a fix the bug.
 
 1. docker exec -it kobo-docker_kpi_1 /bin/bash
 2. vim /srv/pydev/pydevd_file_utils.py 
-3. Edit line 83 and 84 to correct tab indent
+3. Edit line 83 and 84 to correct tab indent (press esc then :83 then press i to edit then esc again and ctrl z twice!)
 
 `   import os`
 `path_map_pair_strings = os.environ['KPI_PATH_FROM_ECLIPSE_TO_PYTHON_PAIRS'].split('|')`
@@ -523,10 +527,12 @@ and similarly for line 90 and 91
 `path_map_pair_strings = os.environ['KPI_PATH_FROM_ECLIPSE_TO_PYTHON_PAIRS'].split('|')`
 `PATHS_FROM_ECLIPSE_TO_PYTHON = [tuple([pair_element.strip() for pair_element in pair_string.split('->')]) for pair_string in path_map_pair_strings]`
 
-
 4. exit 
  (to exit contatiner bash shell) 
 
+#### Tips
+To see the environmental variables that are being used use:
+`docker inspect kobo-docker_kpi_1`
 
 
 # AWS
