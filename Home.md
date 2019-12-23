@@ -420,9 +420,26 @@ Some features such as HTML5 Geolocation API do not work on localhost. It is nece
 Add latitude and longitude to the ‘default response’ when editing a location question.
 
 ### Python development environment
-[LiClipse](https://www.liclipse.com/)
+
 There is a section on django debugging at [kobo-docker github](https://github.com/kobotoolbox/kobo-docker)
+
+Download [LiClipse](https://www.liclipse.com/) and install. Start up LiClipse and create a new project by going to File>Import then General>Projects from Folder or Archive.
+Click on 'Next' and select the directory that your kpi folder is in.
+
+To find out where your application is, go to LiClipse>About LiClipse and click on 'Installation Details' and go to the configuration tab. Look for something like
+`-vm`
+`/Applications/LiClipse.app`
+This is the path to the application.
+
+cd to that folder and go to Contents/Eclipse/plugins
+`cd /Applications/LiClipse.app`
+`cd Contents/Eclipse/plugins`
+
+Find the core pydev plugin and cd to that folder
+`cd org.python.pydev.core_7.4.0.201910251202/`
+
 Copy the pydev **pysrc** folder from LiClipse to convenient location
+`cp -r pysrc/ ~/Documents/cs4esd/pysrc`
 
 
 To set up pydev debugging for KPI
