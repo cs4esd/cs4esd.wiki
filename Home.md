@@ -611,6 +611,40 @@ Create a elastic ip address and associate it with the instance
 
     service docker start
 
+## Resolving disk space issue
+
+SSH into the AWS instance
+
+`ssh -i link_to_pem_file ec2_user@server_address.com`
+
+To find what disk space is being used:
+
+`df -h`
+
+To see whether a container or volume is using the disk space:
+
+`docker system df`
+
+To view the space used by one container:
+
+`docker exec kobo-docker_kpi_1 df -h`
+
+To restart the system:
+
+`cd kobo-install`
+`python3 run.py --start`
+`python3 run.py`
+
+You can also try pruning volumes, but this doesn't seem to be the issue:
+
+`docker system prune --volumes`
+
+
+
+Then exit out of the system
+
+`exit`
+
 # Git commands
 
 Clone
