@@ -458,10 +458,14 @@ Note that changes to kobo-deployments/kpi.txt are lost if kobo is reinstalled, i
 Edit `/KOBO_DOCKER_INSTALL_DIR/kobo-docker/docker-compose.frontend.yml`
 
 In kpi section add following volumes mapping
-      - ../pydev:/srv/pydev_orig
-      - ../kpi/kpi:/srv/src/kpi/kpi
-      - ../kpi/kobo:/srv/src/kpi/kobo
-      - ../kpi/jsapp:/srv/src/kpi/jsapp
+
+`      - ../pydev:/srv/pydev_orig`
+
+      `- ../kpi/kpi:/srv/src/kpi/kpi`
+
+      `- ../kpi/kobo:/srv/src/kpi/kobo`
+
+      `- ../kpi/jsapp:/srv/src/kpi/jsapp`
 
 #### Starting debug server
 In LiClipse goto Window>Perspectives>Open Perspective>Other and choose 'Debug'.
