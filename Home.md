@@ -33,6 +33,7 @@
     + [Security groups](#security-groups)
     + [Setup IP address](#setup-ip-address)
     + [Start docker when not running](#start-docker-when-not-running)
+  * [Resolving disk space issues](#resolving-disk-space-issue)
 - [Git commands](#git-commands)
 - [Enketo Express](#enketo-express)
   * [Install](#install-1)
