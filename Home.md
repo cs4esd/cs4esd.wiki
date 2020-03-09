@@ -633,7 +633,7 @@ To view the space used by one container:
 To restart the system:
 
 `cd kobo-install`
-`python3 run.py --start`
+`python3 run.py --stop`
 `python3 run.py`
 
 You can also try pruning volumes, but this doesn't seem to be the issue:
